@@ -8,7 +8,7 @@ The Azure Blob CSV integration reaches your CSV file through a SAS URL, so the S
 
 | Area                | Permission | Why                                                                                   |
 | ------------------- | ---------- | ------------------------------------------------------------------------------------- |
-| The CSV file (blob) | Read       | To download the file during **Test**, **Test Report** and every sync.                  |
+| The CSV file (blob) | Read       | To download the file during **Test**, **Test Report**, and every sync, and before each write-back. |
 | The CSV file (blob) | Write      | To upload the updated file when **Write Back to CSV** is on. Not needed without write-back. |
 
 The SAS must also:
@@ -21,5 +21,5 @@ The SAS must also:
 {% endhint %}
 
 {% hint style="info" %}
-When the SAS is close to expiring, create a new one and paste the new URL into the integration's settings. Once the saved URL's expiry is less than 12 months away, the URL field shows an error and **Submit** stays disabled until you replace it.
+Syncs fail once the SAS expires. Before then, create a new SAS with the same permissions and paste the new URL into the integration's settings. The stored URL is not shown when you reopen the settings, so keep a note of its expiry.
 {% endhint %}

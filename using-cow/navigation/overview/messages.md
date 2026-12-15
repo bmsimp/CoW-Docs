@@ -1,11 +1,20 @@
 # Messages
 
-This page will display the messages for your COW instance.
+The **Messages** page lists every message your organisation has received, including those already read, newest first. Messages cover changes to your account, such as a change of subscription tier, a pending or completed subscription cancellation, a new organisation owner, or your organisation being suspended or unsuspended. For sync information, see [logs.md](../logs.md "mention").
+
+Your three most recent unread messages also appear on the [Overview](./) page.
 
 ## Table Details
 
-The messages that appear in this table are related to subscription events, failed login attempts, etc. For sync related information, please see [logs.md](../logs.md "mention").
+| Column  | Description                                                                  |
+| ------- | ---------------------------------------------------------------------------- |
+| Title   | The subject of the message.                                                  |
+| Content | The full text of the message.                                                |
+| Date    | The date the message was received.                                           |
+| Link    | Click **View** to open the page the message refers to. Shows `No Link` when the message has none. |
 
 ## Table Actions
 
-<table><thead><tr><th>Action</th><th>Description</th><th data-type="checkbox">Bulk Action Available</th></tr></thead><tbody><tr><td>Mark as Read</td><td>Marks the selected message(s) as read and stops displaying them on the <a data-mention href="./">.</a>page.</td><td>true</td></tr><tr><td>Remove Message</td><td>Removes the selected message(s) from the database.</td><td>true</td></tr></tbody></table>
+Only users with the **Owner** role can mark messages as read or remove them.
+
+<table><thead><tr><th>Action</th><th>Description</th><th data-type="checkbox">Bulk Action Available</th></tr></thead><tbody><tr><td>Mark as Read</td><td>Marks the message as read, so it no longer appears on the <a data-mention href="./">Overview</a> page. It stays on this page.</td><td>true</td></tr><tr><td>Remove Message</td><td>Deletes the message from your organisation.</td><td>true</td></tr></tbody></table>

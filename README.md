@@ -1,46 +1,46 @@
 # Introduction
 
-## What Does It Do?
+COW (CyberDrain only Warranties) keeps the warranty details of your devices up to date, for the manufacturers listed in [supported-device-types.md](troubleshooting/supported-device-types.md "mention").
 
-COW is designed to streamline the management of device warranties for CyberDrain [supported-device-types.md](troubleshooting/supported-device-types.md "mention"). Here's a breakdown of its core functionalities:
+## What Does It Do?
 
 ### Warranty Tracking
 
-* **Seamless Warranty Maintenance**: COW collects and updates the warranty statuses for your devices, ensuring you have the latest information at your fingertips.
-* **Timely Notifications**: Receive alerts and notifications and a unified dashboard to keep you informed about devices in need of attention.
+* **Warranty Maintenance**: COW collects and updates the warranty status of each of your devices, so the expiry dates you see are current.
+* **Notifications**: The [overview](using-cow/navigation/overview/ "mention") page shows how many warranties expire in the next 30, 60, and 90 days, and how many have already expired. To hear when a sync completes or fails, by email or webhook, set up the **Notifications** tab of [settings.md](using-cow/navigation/settings.md "mention").
 
 ### Integration with PSA Tools
 
-* **PSA Synchronisation**: Integrate with PSA tools such as [autotask-psa](using-cow/navigation/integrations/autotask-psa/ "mention"), [connectwise-psa](using-cow/navigation/integrations/connectwise-psa/ "mention"), and [halopsa](using-cow/navigation/integrations/halopsa/ "mention") allowing for smooth data synchronization and management.
-* **Enhanced Flexibility**: Choose the configuration of clients and types that best fits your business needs for optimized operations.
+* **PSA Synchronisation**: Connect COW to a PSA such as [autotask-psa](using-cow/navigation/integrations/autotask-psa/ "mention"), [connectwise-psa](using-cow/navigation/integrations/connectwise-psa/ "mention"), or [halopsa](using-cow/navigation/integrations/halopsa/ "mention"), and COW reads your devices from it. Turn on write back and COW also writes the warranty details back to the PSA.
+* **Flexible Configuration**: Choose which clients and device types each integration covers.
 
-### CSV Import / Export
+### CSV Import and Export
 
-* **Manual Data Import**: COW supports [csv-import.md](using-cow/navigation/devices/csv-import.md "mention"). Use it for a one-off data reconciliation, or when you don't use one of the supported [integrations](using-cow/navigation/integrations/ "mention").
-* **Export Updated CSVs:** Download the updated list of data from your [devices](using-cow/navigation/devices/ "mention") page once COW has gone and collected all the warranty details and imported them for you.
+* **Manual Data Import**: COW supports [csv-import.md](using-cow/navigation/devices/csv-import.md "mention"). Use it for a one-off data reconciliation, or when you do not use one of the supported [integrations](using-cow/navigation/integrations/ "mention").
+* **Export Updated CSVs**: Once COW has collected the warranty details, export the updated list from the [devices](using-cow/navigation/devices/ "mention") page.
 
 ## What It Does Not Do
 
-It's right there in the name. COW is _Only Warranties._ While it strives to provide a reliable efficient and affordable warranty management tool, there are some limitations to be aware of:
+COW is _only warranties_. It is a warranty management tool, with these limits:
 
-* **Custom Reporting**: The tool is not designed to create extensive vCIO reports.
-* **Support for Non-Listed Vendors**: The tool currently supports only certain [supported-device-types.md](troubleshooting/supported-device-types.md "mention").
+* **Custom Reporting**: COW does not create extensive vCIO reports.
+* **Unlisted Manufacturers**: COW looks up warranties only for the manufacturers in [supported-device-types.md](troubleshooting/supported-device-types.md "mention").
 
 ***
 
 ## Pricing Tiers
 
-COW has three subscription tiers. You can see your current tier, and subscribe or cancel, on the **Subscription** tab of [settings.md](using-cow/navigation/settings.md "mention").
+COW has three subscription tiers. You can see your current tier, and subscribe or cancel, on the **Subscription** tab of [settings.md](using-cow/navigation/settings.md "mention"). Your current tier is outlined on that tab.
 
 ### Free Tier
 
 * **Up to 250 Devices**: Manage up to 250 devices at no cost, for a smaller MSP or a proof of concept.
-* **No Dedicated Support:** The free tier has no email support. Ask questions in the CyberDrain Discord instead.
+* **No Dedicated Support**: The free tier has no email support. Ask questions in the CyberDrain Discord instead.
 
 ### Pro Tier
 
 * **$69 per Month**: Taxes apply for businesses based in the Netherlands.
-* **Unlimited Devices**: A fair use policy applies, with a default limit of 50,000 devices.
+* **Unlimited Devices**: A fair use policy applies, with a default limit of 50,000 devices. Contact CyberDrain if you need more.
 * **Email Support**: **Email Support** appears in the help menu on the [menu-bar.md](using-cow/navigation/menu-bar.md "mention").
 
 ### Vendor Tier

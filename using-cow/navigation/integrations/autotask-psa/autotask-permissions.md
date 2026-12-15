@@ -1,27 +1,71 @@
+---
+description: The Autotask permissions the COW integration needs, and why.
+---
+
 # Autotask Permissions
 
-To enable secure warranty sync while following least privilege principles, you’ll need to create a dedicated API account and role.
+COW signs in to Autotask as an API user. Give that user its own security level, with no permission on anything except the items below.
 
-## API  Security Levels setup
+| Area                                       | Permission         | Why                                                                                                                          |
+| ------------------------------------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| CRM > Customer & Cancelation               | All                | To read your active companies, list them on the **Sync Options** tab, and match each configuration item to its company.      |
+| CRM > Configuration Items & Subscriptions  | View All           | To read your active configuration items during **Test**, **Test Report**, and every sync.                                    |
+| CRM > Configuration Items & Subscriptions  | Edit All           | To write the warranty expiration date back when **Enable write back to PSA** is on. Not needed without write-back.           |
+| Inventory > Products                       | View All           | Part of the required setup. Grant it as shown.                                                                               |
+| Admin > Configuration Items                | Selected           | To list your configuration item categories on the **Sync Options** tab, and to sync only the categories you choose.          |
 
-1. Go to Admin > Account Settings & users > Security Levels
-2. Make a copy of API User (system) (API-only)
-3. Click on "No Permission" for all items to prevent setting incorrect permissions
-4. Click on the "CRM" header
-5. Add "Customer & Cancelation" with "All" permission
-6. Add "Configuration Items & Subscriptions" with "View All" and "Edit All" permissions
-7. Click on the "Inventory" header
-8. Add "Products" with "View All" permissions
-9. Click on the "Admin" header
-10. Check the box for "Configuration Items"
-11. Save this permission with your own name, such as "COW Warranty Permissions"
+## Create the security level
 
+{% stepper %}
+{% step %}
+### Copy the API user level
 
+In Autotask, go to **Admin** > **Account Settings & Users** > **Security Levels**, and make a copy of **API User (system) (API-only)**.
+{% endstep %}
 
-**API account Setup Steps**
+{% step %}
+### Clear every permission
 
-1. Go to **Admin >** Resources/Users **> API Members**
-2. Create a new API user. Select the security level created above.
-3. Setup the API account according to your own procedures, giving it an email, internal location, and generate the credentials
-4. Select the "CyberDrain B.V." API Tracking integration vendor.
-5. Save the account and enter your credentials in cow.tech.
+Click **No Permission** for all items, so nothing is granted by mistake.
+{% endstep %}
+
+{% step %}
+### Grant the permissions
+
+Grant the permissions in the table above: under the **CRM** header, **Customer & Cancelation** and **Configuration Items & Subscriptions**, under the **Inventory** header, **Products**, then under the **Admin** header, tick **Configuration Items**.
+{% endstep %}
+
+{% step %}
+### Save the level
+
+Save the security level with a name you will recognise, for example `COW Warranty Permissions`.
+{% endstep %}
+{% endstepper %}
+
+## Create the API user
+
+{% stepper %}
+{% step %}
+### Create the user
+
+Go to **Admin** > **Resources/Users** > **API Members**, create a new API user, and select the security level you created above.
+{% endstep %}
+
+{% step %}
+### Fill in the account
+
+Set up the account according to your own procedures, giving it an email address and internal location, and generate its credentials.
+{% endstep %}
+
+{% step %}
+### Select the integration vendor
+
+Under API tracking, select the **CyberDrain B.V.** integration vendor.
+{% endstep %}
+
+{% step %}
+### Enter the details in COW
+
+Save the account, then enter its username and password on the [README.md](README.md "mention") integration's **Credentials** tab.
+{% endstep %}
+{% endstepper %}

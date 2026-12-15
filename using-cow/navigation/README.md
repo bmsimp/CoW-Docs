@@ -1,6 +1,8 @@
 # Navigation
 
-The sidebar takes you to each part of COW: **Overview**, **Devices**, **Lookup**, **Integrations**, **Settings** and **Logs**. The menu bar across the top of every page holds your display, help and account options. Each has its own page in this section.
+The sidebar takes you to each part of COW: **Overview**, **Devices**, **Lookup**, **Integrations**, **Settings**, and **Logs**. The menu bar across the top of every page holds your language, display, notification, help, and account options. Each has its own page in this section.
+
+The built-in **Owner**, **Operator**, and **Readonly** roles all show every item above. A custom role shows **Integrations**, **Settings**, and **Logs** only when it grants access to them. On the Vendor tier, the sidebar also has a **Vendor** item, which is still under construction.
 
 {% content-ref url="menu-bar.md" %}
 [menu-bar.md](menu-bar.md)

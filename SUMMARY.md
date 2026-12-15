@@ -24,6 +24,8 @@
     * [Azure Table](using-cow/navigation/integrations/azure-table.md)
     * [Azure Blob CSV](using-cow/navigation/integrations/azure-blob-csv/README.md)
       * [Azure Blob CSV Permissions](using-cow/navigation/integrations/azure-blob-csv/azure-blob-csv-permissions.md)
+    * [Hudu](using-cow/navigation/integrations/hudu/README.md)
+      * [Hudu Permissions](using-cow/navigation/integrations/hudu/hudu-permissions.md)
     * [Sync Status](using-cow/navigation/integrations/sync.md)
   * [Settings](using-cow/navigation/settings.md)
   * [Logs](using-cow/navigation/logs.md)

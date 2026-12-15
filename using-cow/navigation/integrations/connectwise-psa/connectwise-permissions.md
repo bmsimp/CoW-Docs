@@ -1,72 +1,71 @@
-# Connectwise Permissions
+---
+description: The ConnectWise Manage permissions the COW integration needs, and why.
+---
 
-To enable secure warranty sync while following least privilege principles, you’ll need to create a dedicated API member and role.
+# ConnectWise Permissions
 
-## Custom Role Creation
+COW signs in to ConnectWise Manage as an API member. Give that member its own security role, leave every other permission set to `None`, and grant only the permissions below.
 
-{% stepper %}
-{% step %}
-### Open System > Security Roles
+| Area                                 | Permission    | Why                                                                                                                       |
+| ------------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Companies > Company Maintenance      | Inquire: All  | To read your companies, so COW can sync only those of the types and statuses you choose and match each device to its company. |
+| Companies > Configurations           | Inquire: All  | To read your configurations during **Test**, **Test Report**, and every sync.                                             |
+| Companies > Configurations           | Edit: All     | To write the warranty expiration and purchase dates back when **Enable write back to PSA** is on. Not needed without write-back. |
+| System > Table Setup                 | Inquire: All  | To list company types, company statuses, and configuration types on the **Sync Options** tab. Limit it to the tables below. |
 
-
-{% endstep %}
-
-{% step %}
-### Create a new Role
-
-Best practice is to create a custom role for each integration to be sure to scope the integration to the least priviledged access. Be sure to name the role something easily identifiable, for example `CyberDrain Only Warranties`
-{% endstep %}
-
-{% step %}
-### Set Required Permissions
-
-The following permissions are needed for COW to function properly. All other settings can remain set as `None`:
-
-| Module    | Function            | Add | Edit | Delete | Inquire |
-| --------- | ------------------- | --- | ---- | ------ | ------- |
-| Companies | Company Maintenance |     |      |        | All     |
-|           | Configurations      |     | All  |        | All     |
-| System    | Table Setup         |     |      |        | All     |
-
-For the Table Setup function, click the customisation link next to the function and select the following and add them to the "Allow Access to these" section:
+Under **Table Setup**, click the customisation link next to the function and add these tables to **Allow Access to these**:
 
 * Company / Company Status
 * Company / Company Type
 * Company / Configuration
 * Company / Configuration Status
-{% endstep %}
-{% endstepper %}
 
-## API Member Creation
+## Create the security role
 
 {% stepper %}
 {% step %}
-Go to System > Members > API Members
+### Open the security roles
 
-
+In ConnectWise Manage, go to **System** > **Security Roles**.
 {% endstep %}
 
 {% step %}
-Create new API member
+### Create a role
 
-
+Create a new role for COW alone, so its access stays limited to what COW needs. Give it a name you will recognise, for example `CyberDrain Only Warranties`.
 {% endstep %}
 
 {% step %}
-Assign the custom role created above
+### Set the permissions
 
+Set the permissions in the table above, and leave every other setting as `None`.
+{% endstep %}
+{% endstepper %}
 
+## Create the API member
+
+{% stepper %}
+{% step %}
+### Open the API members
+
+Go to **System** > **Members** > **API Members**.
 {% endstep %}
 
 {% step %}
-Under **API Keys**, generate the **Public/Private Key Pair**
+### Create the member
 
-
+Create a new API member and assign it the role you created above.
 {% endstep %}
 
 {% step %}
-Save the **Company, Site, URL**, and **Keys** in your warranty sync setup
+### Generate the keys
 
+Under **API Keys**, generate a public and private key pair.
+{% endstep %}
 
+{% step %}
+### Enter the details in COW
+
+Enter your site address, company ID, and both keys on the [README.md](README.md "mention") integration's **Credentials** tab.
 {% endstep %}
 {% endstepper %}

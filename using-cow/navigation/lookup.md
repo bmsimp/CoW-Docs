@@ -15,8 +15,9 @@ While you type, COW guesses the manufacturer from the length of the serial, and 
 | 9 characters        | Toshiba (Autodetect)    |
 | 10 characters       | HP (Autodetect)         |
 | 12 or 14 characters | Microsoft (Autodetect)  |
+| 15 characters       | Asus (Autodetect)       |
 
-For a serial of any other length, the hover text says the manufacturer cannot be determined and **Get Warranty** stays unavailable.
+For a serial of any other length, the hover text reads `We can't determine the manufacturer from your input` and **Get Warranty** stays unavailable.
 
 ## Results
 
@@ -27,17 +28,21 @@ The **Results** panel shows the outcome. When the serial is already in the COW w
 | Serial Number  | The serial you looked up.                                                                            |
 | Manufacturer   | The manufacturer of the device.                                                                      |
 | Product Number | The manufacturer's product number for the device.                                                    |
-| Status         | The warranty status.                                                                                 |
+| Status         | The warranty status, shown green for `Active` and red for `Expired`.                                 |
 | Warranty Type  | The type of warranty.                                                                                |
 | Start Date     | The start date of the warranty.                                                                      |
 | Device Age     | The number of days since the warranty start date.                                                    |
 | End Date       | The expiry date of the warranty.                                                                     |
-| Days Remaining | The days left on the warranty, `Expires today`, or how many days ago it expired.                    |
+| Days Remaining | The days left on the warranty, `Expires today`, or how many days ago it expired.                     |
 
-When the manufacturer returns raw warranty data, it appears under **Raw Warranty Data**. Click the copy icon beside the heading to copy it.
+A field with no value shows `N/A`.
+
+When the manufacturer returns raw warranty data, it appears under **Raw Warranty Data**. This is the data exactly as the manufacturer sent it, so its layout varies by manufacturer and device. Click the copy icon beside the heading to copy it to your clipboard.
 
 ## Serials not yet in COW
 
-A serial COW has not seen before is queued for lookup. The button changes to **Processing...** and the panel shows **Processing warranty lookup...** while COW checks for the result every few seconds.
+A serial COW has not seen before is queued for lookup. The button changes to **Processing...** and the panel shows that the device has been queued for warranty processing.
 
-If no result arrives within about 25 seconds, the panel shows a message that the lookup is taking longer than expected. The device stays queued, so look up the same serial again later.
+A queue tracker icon appears beside the **Warranty Lookup** heading. Hover over it to see the progress of the lookup, or click it to open the **Queue Status** panel, which shows the progress, the task counts (**Total Tasks**, **Completed**, **Running**, and **Failed**), and the status of the lookup.
+
+When the lookup finishes, the result appears in the **Results** panel. If the manufacturer returned no warranty data for the serial, the panel says so instead. Check the serial and the queue tracker, then try again.

@@ -1,35 +1,20 @@
+---
+description: The HaloPSA permissions the COW integration needs, and why.
+---
+
 # Halo PSA Permissions
 
-**General Authentication Permission**
+COW signs in to HaloPSA as an API application with a client ID and secret. Give that application its own role, set default access to none, and grant only the permissions below. A role named `COW Warranty Sync` makes it easy to find later.
 
-* The user must have valid API credentials and be enabled for token-based auth.
+| Area                         | Permission  | Why                                                                                                                                                   |
+| ---------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Assets / Configuration Items | View All    | To read your assets during **Test**, **Test Report**, **Preview fields**, and every sync.                                                            |
+| Asset Types                  | View All    | To list asset types on the **Sync Options** tab, and to sync only the types you choose.                                                               |
+| Clients / Companies          | View All    | To list clients on the **Sync Options** tab, and to match each asset to its client.                                                                    |
+| Suppliers                    | View All    | To read an asset's manufacturer from its supplier, when the asset does not name one itself. Without it, COW works out the manufacturer from the serial number. |
+| Reports                      | Run reports | To read the **Serial Number** field when **Select Serial Number Field** is `Fields_Serial_Number`. Not needed with any other serial number field.      |
+| Assets / Configuration Items | Edit        | To write the warranty end date and note back to each asset when **Enable write back to PSA** is on. Not needed without write-back.                     |
 
-**Read Access to Assets**
-
-* This checks that the account can retrieve at least one asset/device.
-
-**Read Access to Asset Types**
-
-* These are typically under **Asset Type Management** or **Configuration** settings.
-
-**Read Access to Clients**
-
-* Used to associate devices with clients during sync.
-
-***
-
-To support the above operations securely with least privilege access, you require view permissions for Assets, Asset Types, Clients as well as Edit permission for Asset Types in order to write back.
-
-**Role Creation Steps:**
-
-* Create a new Role: `COW Warranty Sync`
-* Set **default** access to **none/deny**, then grant only what's needed:
-
-**Permissions to Grant:**
-
-| Area                             | Permission  | Why                                                       |
-| -------------------------------- | ----------- | --------------------------------------------------------- |
-| **Assets / Configuration Items** | View All    | To retrieve device data                                   |
-| **Asset Types**                  | View All    | To interpret classification & sync metadata               |
-| **Clients / Companies**          | View All    | To associate devices with companies                       |
-| For Writebacks                   | Edit Assets | To allow sync to update device records with warranty info |
+{% hint style="warning" %}
+**Test** checks only that COW can read at least one asset, asset type, and client. It does not check supplier, report, or edit access, so a missing permission there shows up later, in **Test Report** or a sync.
+{% endhint %}
